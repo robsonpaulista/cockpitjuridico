@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Legal Cockpit
 
-## Getting Started
+Plataforma multiplataforma para acompanhamento de processos jurídicos, contratos, escritórios, advogados, prazos, documentos, pagamentos e riscos.
 
-First, run the development server:
+A especificação completa está em `Legal Cockpit Documentation.pdf`.
+
+## Stack
+
+- Next.js (App Router) + TypeScript strict
+- Tailwind CSS + shadcn/ui
+- Supabase (Auth, Postgres, Storage, Realtime)
+- PWA / Vercel
+
+## Início rápido
 
 ```bash
+cp .env.example .env.local
+# Preencha NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O servidor escuta em `0.0.0.0:3000` (acessível na rede local). No próprio Mac:
+`http://localhost:3000`. Em outro dispositivo da mesma rede: `http://SEU_IP:3000`
+(descubra o IP com `ipconfig getifaddr en0`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No Supabase Auth, inclua também essa URL em **Site URL** / **Redirect URLs**
+se for autenticar a partir de outro aparelho.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+```bash
+npm run lint
+npm run typecheck
+npm run test          # unit (Vitest)
+npm run build
+npm run check         # lint + typecheck + test + build
+npm run test:e2e      # smoke Playwright (requer build prévio)
+npm run check:full    # check + e2e
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Guia completo em [`DEPLOY.md`](./DEPLOY.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Healthcheck: `GET /api/health`
 
-## Deploy on Vercel
+## PWA
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Manifest: `/manifest.json`
+- Service worker: `/sw.js`
+- Página offline: `/offline`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Fases
+
+1. Base do projeto
+2. Autenticação e usuários
+3. Escritórios e advogados
+4. Processos
+5. Agenda e prazos
+6. Contratos
+7. Financeiro
+8. Documentos
+9. Dashboard e relatórios
+10. Notificações e automações
+11. Integrações
+12. PWA, testes e deploy

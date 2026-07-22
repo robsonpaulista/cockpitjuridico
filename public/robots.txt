@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /login
+Allow: /offline
+Disallow: /dashboard
+Disallow: /api/
+Disallow: /processos
+Disallow: /contratos
+Disallow: /financeiro
+Disallow: /documentos
+Disallow: /usuarios
+Disallow: /integracoes
+Disallow: /relatorios
+Disallow: /notificacoes
+Disallow: /configuracoes
+Disallow: /auditoria

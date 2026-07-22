@@ -1,0 +1,2 @@
+-- Migração inicial será criada na Fase 2 (Autenticação e usuários).
+-- Tabelas principais: organizations, profiles + RLS helpers.
